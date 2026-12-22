@@ -22,7 +22,7 @@ export function LoginForm() {
       const { error: googleError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: "https://rateio-vinicius.netlify.app/auth/callback?next=/",
+          redirectTo: `${window.location.origin}/auth/callback?next=/`,
         },
       });
       if (googleError) throw googleError;
